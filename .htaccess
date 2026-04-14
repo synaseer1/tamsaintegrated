@@ -1,3 +1,22 @@
+# URL Rewriting for Clean URLs
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redirect non-www to www
+  RewriteCond %{HTTP_HOST} ^tamsaintegrated\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.tamsaintegrated.com/$1 [R=301,L]
+
+  # Redirect HTTP to HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # Route clean URLs to Pages directory
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/Pages/%{REQUEST_URI}.html -f
+  RewriteRule ^(.+)$ /Pages/$1.html [L]
+</IfModule>
+
 # Enable GZIP Compression
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
