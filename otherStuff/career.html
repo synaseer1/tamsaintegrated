@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <title>Career</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        
+    .hero-container {
+      min-height: 89vh; /* Better on mobile than 100vh */
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        /* For tablets and medium devices */
+@media (max-width: 1024px) {
+    .hero-container {
+        min-height: 80vh;
+    }
+}
+
+/* For small tablets and large phones */
+@media (max-width: 768px) {
+    .hero-container {
+        min-height: 70vh;
+    }
+}
+
+/* For smaller phones */
+@media (max-width: 480px) {
+    .hero-container {
+        min-height: 60vh;
+    }
+}
+        
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background-image: url("/images/Young\ people\ waving\ Hands.jpg"); /* Replace with your actual image path */
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6); /* Optional overlay for better text readability */
+            z-index: 2;
+        }
+        
+        .hero-text {
+            z-index: 3;
+            position: relative;
+            padding: 0 2rem;
+            color: #f8f8f8;
+        }
+        
+        .hero-text h1 {
+            font-size: 3rem;
+            color: #f8f8f8;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-text h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .red-text {
+            color: #ff0000;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-text h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+
+        body {
+            margin: 0;
+            
+        }
+
+        .careers-container {
+            display: flex;
+            min-height: 500px;
+            width: 100%;
+        }
+
+        .left-panel {
+            background-color: #f2f2f2;
+            position: relative;
+            width: 50%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left-panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("/images/minimal\ background.webp");
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .left-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .left-content h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            color: #000;
+        }
+
+        .left-content p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .left-content .email {
+            margin-top: 30px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .right-panel {
+            width: 50%;
+            background-color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .right-panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("/images/Hand\ bumps.jpg");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.8;
+            z-index: 0;
+        }
+
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 0;
+            border: none;
+            border-bottom: 1px solid #999;
+            background-color: transparent;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .file-input-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .file-input-button {
+            padding: 8px 15px;
+            background-color: #f2f2f2;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .file-input-text {
+            margin-left: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .button-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+        .submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: linear-gradient(90deg, #ff3a3a 50%, #fff 50%);
+    background-size: 200% 100%;
+    background-position: right bottom;
+    color: #ff3a3a;
+    font-weight: bold;
+    font-size: 14px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease, background-position 0.4s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.submit-button:hover {
+    background-position: left bottom;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    transform: scale(1.05);
+}
+
+.submit-button .arrow-icon {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    transition: transform 0.3s ease;
+}
+
+.submit-button:hover .arrow-icon {
+    transform: translateX(5px) scale(1.1);
+}
+
+
+        .arrow-icon {
+            margin-left: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .careers-container {
+                flex-direction: column;
+            }
+
+            .left-panel, .right-panel {
+                width: 100%;
+                padding: 30px 20px;
+            }
+
+            .left-panel {
+                min-height: 300px;
+            }
+            
+            .left-content p {
+                width: 100%;
+                max-width: 100%;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+            
+            .left-content p br {
+                display: none;
+            }
+
+            .right-panel {
+                min-height: 450px;
+            }
+            
+            .form-container {
+                width: 95%;
+            }
+        }
+
+
+        .email {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+.email:hover {
+    text-decoration: underline; /* optional for better UX */
+    color: #ff0000;
+}
+
+
+#loadingOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .loader-spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #ccc;
+    border-top: 6px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    100% { transform: rotate(360deg); }
+  }
+
+  .checkmark {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    stroke: #00c851;
+    stroke-width: 4;
+    stroke-miterlimit: 10;
+    fill: none;
+    animation: scale .3s ease-in-out forwards;
+    background: white;
+  }
+
+  .checkmark__check {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: stroke 0.4s ease-in-out forwards;
+  }
+
+  @keyframes stroke {
+    100% { stroke-dashoffset: 0; }
+  }
+
+  @keyframes scale {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+    </style>
+</head>
+<body>
+
+
+
+
+    <div class="careers-container">
+        <div class="left-panel">
+            <div class="left-content">
+                <h1>Join us to unlock a world of growth and opportunity!</h1>
+                <p>At Tamsa, we value talent and innovation. Explore roles that match your skills and experience, and share your CV with us to join our dynamic team.</p>
+                <a href="mailto:ali@tamsaims.com" class="email">ali@tamsaims.com</a>
+
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="form-container">
+                <div class="form-title">Apply Now!</div>
+                <form id="applicationForm">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" class="form-control" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" class="form-control" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="role" name="role" class="form-control" placeholder="Role you're applying for" required>
+                    </div>
+                    <div class="form-group file-input-container">
+                        <label for="cv-upload"  class="file-input-button">Choose file</label>
+                        <input type="file" id="cv-upload" name="cv" style="display: none;" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
+                        <span class="file-input-text">No file Chosen</span>
+                    </div>
+                    <div class="button-wrapper">
+                        <button type="submit" class="submit-button">
+                            Send Application
+                            <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" 
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="loadingOverlay" style="display: none;">
+  <div id="loaderAnimation" class="loader-spinner"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('applicationForm');
+  if (!form) {
+    console.error('Form not found');
+    return;
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loaderAnimation = document.getElementById('loaderAnimation');
+    const submitButton = document.querySelector('.submit-button');
+
+    // Show loading state
+    loadingOverlay.style.display = 'flex';
+    loaderAnimation.className = 'loader-spinner';
+    submitButton.disabled = true;
+    submitButton.innerHTML = 'Sending...';
+
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch('http://localhost:3000/apply', {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await response.json();
+      console.log('Server response:', data);
+
+      if (response.ok) {
+        // Optional animation
+        loaderAnimation.className = '';
+        loaderAnimation.innerHTML = `
+          <svg class="checkmark" viewBox="0 0 52 52">
+            <circle cx="26" cy="26" r="25"/>
+            <path class="checkmark__check" d="M14 27l7 7 16-16"/>
+          </svg>
+        `;
+
+        // Wait then redirect
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        window.location.href = '/thank-you.html';
+        return;
+      } else {
+        console.error('Form submission failed:', data);
+        alert('There was an issue submitting the form. Please try again.');
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      alert('An unexpected error occurred.');
+    } finally {
+      // Reset loading state if not redirected
+      loadingOverlay.style.display = 'none';
+      loaderAnimation.innerHTML = '';
+      submitButton.disabled = false;
+      submitButton.innerHTML = `
+        Send Application
+        <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" 
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      `;
+    }
+  });
+});
+</script>
+
+
+
+<script>
+    // Update the file name when a file is selected
+document.getElementById('cv-upload').addEventListener('change', function () {
+  const fileNameSpan = document.querySelector('.file-input-text');
+  if (this.files.length > 0) {
+    fileNameSpan.textContent = this.files[0].name;
+  } else {
+    fileNameSpan.textContent = 'No file chosen';
+  }
+});
+
+</script>
+
+
+
+<script>
+function resetFormState() {
+  const form = document.getElementById('applicationForm');
+  if (form) {
+    form.reset();
+    const fileLabel = document.querySelector('.file-input-text');
+    if (fileLabel) fileLabel.textContent = 'No file chosen';
+  }
+}
+
+window.addEventListener('load', resetFormState);
+
+window.addEventListener('pageshow', function (event) {
+  if (event.persisted) {
+    resetFormState();
+  }
+});
+</script>
+
+
+</body>
+</html>

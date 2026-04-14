@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Hero Slideshow</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+  
+    
+    .hero {
+      position: relative;
+      width: 100%;
+      /* Use min-height instead of fixed height for flexibility */
+      min-height: 50vh; 
+      /* Set a reasonable max-height to prevent excessive stretching on very tall screens */
+      max-height: 100vh;
+      /* Make height responsive to content when needed */
+      height: auto;
+      overflow: hidden;
+      /* Ensure minimum usable height */
+      min-height: 300px;
+    }
+    
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      /* Force slide to maintain minimum aspect ratio */
+      min-height: 300px;
+    }
+    
+    .slide-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      /* For standard screens */
+      object-fit: cover;
+      object-position: center;
+    }
+    
+    .slide.active {
+      opacity: 1;
+      z-index: 1;
+    }
+    
+    /* Overlay to ensure text visibility regardless of image */
+    .slide::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3); /* Subtle overlay for text readability */
+      z-index: 1;
+    }
+    
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+      z-index: 3; /* Above the overlay */
+      padding: 0 1rem;
+      width: 90%;
+      max-width: 1200px;
+    }
+    
+    .hero-text h1 {
+      font-size: clamp(1.5rem, 5vw, 3.5rem);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+    
+    .hero-text p {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      line-height: 1.4;
+    }
+    
+    /* Ultra-wide screens */
+    @media (min-aspect-ratio: 21/9) {
+      .slide-image {
+        object-fit: contain;
+        background-color: #000; /* Black bars for ultrawide */
+      }
+      
+      .hero {
+        height: 70vh; /* Not too tall on ultrawide */
+      }
+    }
+    
+    /* Standard widescreen */
+    @media (min-aspect-ratio: 16/9) and (max-aspect-ratio: 21/9) {
+      .hero {
+        height: 100vh;
+      }
+    }
+    
+    /* Traditional monitors and tablets landscape */
+    @media (min-aspect-ratio: 4/3) and (max-aspect-ratio: 16/9) {
+      .hero {
+        height: 90vh;
+      }
+    }
+    
+    /* Square-ish screens */
+    @media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 4/3) {
+      .hero {
+        height: 60vh;
+      }
+    }
+    
+    /* Portrait orientation */
+    @media (max-aspect-ratio: 3/4) {
+      .hero {
+        height: 50vh;
+      }
+    }
+    
+    /* Extra tall/narrow screens */
+    @media (max-aspect-ratio: 9/16) {
+      .hero {
+        height: 40vh;
+      }
+    }
+    
+    /* Very small screens */
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: clamp(1.2rem, 4vw, 2rem);
+      }
+      
+      .hero-text p {
+        font-size: clamp(0.8rem, 2vw, 1rem);
+      }
+      
+      .hero {
+        min-height: 250px;
+      }
+    }
+    
+    /* Print media support */
+    @media print {
+      .hero {
+        height: auto;
+        min-height: 0;
+      }
+      
+      .slide {
+        position: relative;
+        opacity: 1;
+        page-break-inside: avoid;
+      }
+      
+      .slide:not(.active) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="slide active">
+      <img src="/api/placeholder/1920/1080" alt="We Bring Events to Life" class="slide-image">
+      <div class="hero-text">
+        <h1>Ideas.Designed.Delivered</h1>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="/api/placeholder/1920/1080" alt="Exhibition Stalls with a Twist" class="slide-image">
+      <div class="hero-text">
+        <h1>Exhibition Starts Here</h1>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="/api/placeholder/1920/1080" alt="Corporate Events, Reimagined" class="slide-image">
+      <div class="hero-text">
+        <h1>End-to-End Exhibition Excellence </h1>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="/api/placeholder/1920/1080" alt="Designs That Speak" class="slide-image">
+      <div class="hero-text">
+        <h1>Safe Apart, Stronger Together</h1>
+    
+      </div>
+    </div>
+  </section>
+  
+  <script>
+    // Replace placeholder images with your actual image paths
+    const imagePaths = [
+      '/images/blog1.jpg',
+      '/images/blog2.jpg',
+      '/images/blog3.jpg',
+      '/images/Conferences.jpg'
+    ];
+    
+    // Get all slide images
+    const slideImages = document.querySelectorAll('.slide-image');
+    
+    // Set the actual image paths
+    slideImages.forEach((img, index) => {
+      if (index < imagePaths.length) {
+        img.src = imagePaths[index];
+      }
+    });
+    
+    // Slideshow functionality
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+    
+    function nextSlide() {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }
+    
+    // Change slide every 4 seconds
+    let slideInterval = setInterval(nextSlide, 4000);
+    
+    
+    // Adjust images on load and resize
+    window.addEventListener('load', adjustImageRendering);
+    window.addEventListener('resize', adjustImageRendering);
+    
+    // Pause slideshow when window is not in focus or tab is not visible
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearInterval(slideInterval);
+      } else {
+        slideInterval = setInterval(nextSlide, 4000);
+      }
+    });
+    
+    // Add swipe functionality for touch devices
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    const heroElement = document.querySelector('.hero');
+    
+    heroElement.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, false);
+    
+    heroElement.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, false);
+    
+    function handleSwipe() {
+      // Minimum swipe distance (pixels)
+      const swipeThreshold = 50;
+      
+      if (touchEndX < touchStartX - swipeThreshold) {
+        // Swipe left - next slide
+        clearInterval(slideInterval);
+        nextSlide();
+        slideInterval = setInterval(nextSlide, 4000);
+      }
+      
+      if (touchEndX > touchStartX + swipeThreshold) {
+        // Swipe right - previous slide
+        clearInterval(slideInterval);
+        slides[current].classList.remove('active');
+        current = (current - 1 + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        slideInterval = setInterval(nextSlide, 4000);
+      }
+    }
+    
+    // Handle viewport changes for iOS/mobile
+    window.addEventListener('orientationchange', () => {
+      setTimeout(adjustImageRendering, 300); // Allow time for orientation to complete
+    });
+    
+    // Initial call to adjust images
+    adjustImageRendering();
+  </script>
+</body>
+</html>
+  </script>
+</body>
+</html>

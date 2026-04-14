@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Image Filter</title>
+  <link rel="stylesheet" href="../Styles/header.css">
+  <link rel="stylesheet" href="../Styles/footer.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+
+
+
+    .hero-container {
+      min-height: 89vh; /* Better on mobile than 100vh */
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        /* For tablets and medium devices */
+@media (max-width: 1024px) {
+    .hero-container {
+        min-height: 80vh;
+    }
+}
+
+/* For small tablets and large phones */
+@media (max-width: 768px) {
+    .hero-container {
+        min-height: 70vh;
+    }
+}
+
+/* For smaller phones */
+@media (max-width: 480px) {
+    .hero-container {
+        min-height: 60vh;
+    }
+}
+        
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background-image: url("/images/portfolio\ section.jpg"); /* Replace with your actual image path */
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5); /* Optional overlay for better text readability */
+            z-index: 2;
+        }
+        
+        .hero-text {
+            z-index: 3;
+            position: relative;
+            padding: 0 2rem;
+            color: #f8f8f8;
+        }
+        
+        .hero-text h1 {
+            font-size: 3rem;
+            color: #f8f8f8;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-text h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .red-text {
+            color: #ff0000;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-text h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+
+    .buttons {
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+
+  border-radius: 8px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.buttons button {
+  padding: 10px 20px;
+  border: 2px solid black;
+  cursor: pointer;
+  background-color: white;
+  color: black;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  text-transform: uppercase; /* Uppercase text */
+}
+
+.buttons button:hover {
+  background-color: red;
+  color: white;
+  border-color: red;
+}
+
+.buttons button.active {
+  background-color: black;
+  color: white;
+  border-color: black;
+}
+
+/* Mobile responsive: stack vertically and full width */
+@media (max-width: 480px) {
+  .buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .buttons button {
+    width: 80%;
+    text-align: center;
+  }
+}
+
+
+    .background-wrapper {
+      background-image: url('/images/minimal background.webp');
+      background-size: cover;
+      background-position: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    .background-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    #imageContainer {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .image-wrapper {
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      background: white;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .image-wrapper:hover {
+      transform: scale(1.03);
+    }
+
+    .image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .jigsaw-effect {
+      opacity: 0;
+      transform: scale(0.8) rotate(3deg) translateY(30px);
+      animation: jigsawIn 0.4s ease forwards;
+    }
+
+    @keyframes jigsawIn {
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0) translateY(0);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      #imageContainer {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      #imageContainer {
+        grid-template-columns: 1fr;
+        padding: 0 10px;
+      }
+
+      .image-wrapper {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+
+      .image {
+        border-radius: 6px;
+      }
+
+      .buttons {
+        padding: 15px;
+        gap: 8px;
+      }
+
+      .buttons button {
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+ <header class="header">
+        <div class="logo">
+            <img src="/images/TAMSA_LOGO_1__page-0001-removebg-preview.png" alt="TAMSA Integrated Logo">
+            
+        </div>
+        
+        <nav>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="./Pages/services.html">Services</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Career</a></li>
+                
+                
+            </ul>
+        </nav>
+
+      
+        
+        <div class="social-icons">
+            <a href="#" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="youtube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        
+        <button class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+      <div class="hero-container">
+        <!-- Background image div -->
+        <div class="background-image"></div>
+        
+        <!-- Overlay for better text readability (optional) -->
+        <div class="overlay"></div>
+        
+        <!-- Centered text -->
+        <div class="hero-text">
+            <h1>Our Gallery</h1>
+            <h2>A Legacy of Design — <span class="red-text">Tamsa</span> Projects</h2>
+        </div>
+    </div>
+  <div class="background-wrapper">
+    <div class="buttons">
+      <button class="filter-btn active" onclick="filterImages('all', this)">All</button>
+      <button class="filter-btn" onclick="filterImages('event', this)">Event Management</button>
+      <button class="filter-btn" onclick="filterImages('exhibition', this)">Exhibition</button>
+      <button class="filter-btn" onclick="filterImages('kiosk', this)">Kiosks</button>
+
+      <button class="filter-btn" onclick="filterImages('production', this)">In-House Production</button>
+    </div>
+
+    <div id="imageContainer">
+      <div class="image-wrapper event">
+        <img loading="lazy" src="/images/Conferences.jpg" class="image" alt="Conferences">
+      </div>
+      <div class="image-wrapper event">
+        <img loading="lazy" src="/images/Corporate Events.jpg" class="image" alt="Corporate Events">
+      </div>
+      <div class="image-wrapper creative">
+        <img loading="lazy" src="/images/Kiosk for Promotions.jpg" class="image" alt="Kiosk for Promotions">
+      </div>
+      <div class="image-wrapper creative">
+        <img loading="lazy" src="/images/exhibitionandtradeshows.jpg" class="image" alt="Exhibition and Trade Shows">
+      </div>
+      <div class="image-wrapper production">
+        <img loading="lazy" src="/images/blog2.jpg" class="image" alt="Blog 2">
+      </div>
+      <div class="image-wrapper production">
+        <img loading="lazy" src="/images/blog1.jpg" class="image" alt="Blog 1">
+      </div>
+
+       <div class="image-wrapper exhibition">
+        <img loading="lazy" src="/images/product launches.jpg" class="image" alt="Product Launches">
+      </div>
+      <div class="image-wrapper exhibition">
+        <img loading="lazy" src="/images/setanddecor.jpg" class="image" alt="Set and Decor">
+      </div>
+
+
+      <div class="image-wrapper kiosk">
+        <img loading="lazy" src="/images/blog2.jpg" class="image" alt="Blog 2">
+      </div>
+      <div class="image-wrapper kiosk">
+        <img loading="lazy" src="/images/blog1.jpg" class="image" alt="Blog 1">
+      </div>
+      <div class="image-wrapper event">
+        <img loading="lazy" src="/images/Fabrication and Production.jpg" class="image" alt="Fabrication and Production">
+      </div>
+      <div class="image-wrapper creative">
+        <img loading="lazy" src="/images/product launches.jpg" class="image" alt="Product Launches">
+      </div>
+      <div class="image-wrapper production">
+        <img loading="lazy" src="/images/setanddecor.jpg" class="image" alt="Set and Decor">
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="footer">
+    <div class="footer-main">
+        <!-- Quick Links Column -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">From the Desk of the CEO</a></li>
+                <li><a href="#">Life at Tamsa</a></li>
+                <li><a href="#">Career at Tamsa</a></li>
+                <li><a href="#">Our Portfolio</a></li>
+            </ul>
+        </div>
+  
+        <!-- Services Column -->
+        <div class="footer-column">
+            <h3>Our Services</h3>
+            <ul>
+                <li><a href="#">Event Management</a></li>
+                <li><a href="#">Creative Services</a></li>
+                <li><a href="#">In-House Production</a></li>
+            </ul>
+        </div>
+  
+        <!-- Location Column -->
+        <div class="footer-column">
+            <h3>Our Location</h3>
+            <div class="footer-location">
+                <p class="location-title">Hyderabad office:</p>
+                <p>HITEX Exhibition Center Izzat Nagar Hyderabad</p>
+                <p>1st First Floor, Trade Fair Office building</p>
+                <p>500 084, Telangana India</p>
+            </div>
+        </div>
+  
+        <!-- Contact Column -->
+        <div class="footer-column">
+            <h3>Contact</h3>
+            <div class="footer-contact">
+                <a href="mailto:info@tamsaims.com">
+                    <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    info@tamsaims.com
+                </a>
+                <a href="mailto:marketing@tamsaims.com">
+                    <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    marketing@tamsaims.com
+                </a>
+                <a href="tel:+919765127709">
+                    <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                    </svg>
+                    +91 9765127709
+                </a>
+                <a href="tel:+919030632222">
+                    <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                    </svg>
+                    +91 9030632222
+                </a>
+  
+                <div class="social-icons">
+                    <a href="#" class="social-icon whatsapp">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                            <path d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.101-.473-.15-.673.15-.197.295-.771.964-.944 1.162-.175.195-.349.21-.646.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.523.146-.181.194-.301.297-.496.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.195 2.105 3.195 5.1 4.485.714.3 1.27.48 1.704.629.714.227 1.365.195 1.88.121.574-.091 1.767-.721 2.016-1.426.255-.705.255-1.29.18-1.425-.074-.135-.27-.21-.57-.345z"/>
+                            <path d="M20.52 3.449C12.831-3.184 1.87 1.693.242 8.188c-1.71 6.864 2.253 13.054 3.742 15.674l.15.19c.285.36.147.838-.236 1.106l-1.39.97c-.27.185-.386.526-.316.836.175.835.85 1.544 1.694 1.79.66.193 1.361.3 2.08.3 3.58 0 6.836-1.569 9.067-4.128 3.038-3.495 3.63-9.051 1.095-13.312-.38-.638-.107-1.419.356-1.908l.095-.1c.17-.175.394-.25.633-.213.072.013.146.027.22.046 2.857.797 4.512 2.721 4.972 5.782.353 2.368-.026 4.904-1.064 7.142-.08.174-.034.373.114.504.442.392.916.747 1.419 1.065.236.144.545.135.782-.028 1.265-.858 2.294-1.993 3.028-3.35.699-1.296 1.058-2.73 1.066-4.25.006-1.06-.175-2.15-.534-3.23-.945-2.857-2.802-5.282-5.308-6.947z" fill="none"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon instagram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon youtube">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon linkedin">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                            <path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon facebook">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                            <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+    <!-- Bottom Footer -->
+    <div class="footer-bottom">
+        <div class="footer-nav">
+            <a href="#">About Us</a>
+            <a href="#">Services</a>
+            <a href="#">Gallery</a>
+            <a href="#">Contact</a>
+            <a href="#">Blogs</a>
+        </div>
+        <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+        <div class="footer-copyright">
+            &copy;Copyright 2025, Tamsa All Rights Reserved
+        </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterImages(category, btn) {
+      try {
+        const items = document.querySelectorAll('.image-wrapper');
+        const buttons = document.querySelectorAll('.filter-btn');
+
+        // Remove active class from all buttons
+        buttons.forEach(button => button.classList.remove('active'));
+        // Add active class to clicked button
+        btn.classList.add('active');
+
+        // Filter images
+        items.forEach((item, index) => {
+          const isMatch = category === 'all' || item.classList.contains(category);
+
+          // Hide item initially
+          item.classList.add('hidden');
+          item.classList.remove('jigsaw-effect');
+
+          if (isMatch) {
+            // Show item with staggered animation
+            setTimeout(() => {
+              item.classList.remove('hidden');
+              item.classList.add('jigsaw-effect');
+            }, index * 80);
+          }
+        });
+      } catch (error) {
+        console.error('Error in filterImages:', error);
+      }
+    }
+
+    // Optional: Ensure the 'All' filter is applied on page load
+    window.addEventListener('load', () => {
+      const allButton = document.querySelector('.filter-btn.active');
+      if (allButton) {
+        filterImages('all', allButton);
+      }
+    });
+  </script>
+
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get('category');
+    if (category) {
+      const button = document.querySelector(`.filter-btn[onclick*="${category}"]`);
+      if (button) {
+        filterImages(category, button);
+      }
+    }
+  });
+
+  function filterImages(category, button) {
+    const buttons = document.querySelectorAll(".filter-btn");
+    buttons.forEach(btn => btn.classList.remove("active"));
+    if (button) button.classList.add("active");
+
+    const images = document.querySelectorAll(".image-wrapper");
+    images.forEach(img => {
+      if (category === 'all' || img.classList.contains(category)) {
+        img.style.display = "block";
+      } else {
+        img.style.display = "none";
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

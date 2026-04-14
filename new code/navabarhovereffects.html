@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Navbar Hover Effects</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f8f8;
+      padding: 50px;
+    }
+
+    header {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      padding: 20px 40px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      position: relative;
+      color: #333;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 5px;
+    }
+
+    /* HOVER EFFECT 1: Underline Slide-In */
+    nav.effect1 a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: red;
+      transition: width 0.3s ease;
+    }
+
+    nav.effect1 a:hover::after {
+      width: 100%;
+    }
+
+    /* HOVER EFFECT 2: Bottom Border Grow */
+    nav.effect2 a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background-color: red;
+      transition: width 0.3s ease;
+    }
+
+    nav.effect2 a:hover::before {
+      width: 100%;
+    }
+
+    /* HOVER EFFECT 3: Background Slide Fill */
+    nav.effect3 a {
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    nav.effect3 a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 100%;
+      background-color: red;
+      z-index: -1;
+      transition: width 0.3s ease;
+    }
+
+    nav.effect3 a:hover::before {
+      width: 100%;
+    }
+
+    nav.effect3 a:hover {
+      color: white;
+    }
+
+    /* HOVER EFFECT 4: Letter Spacing + Color */
+    nav.effect4 a:hover {
+      letter-spacing: 2px;
+      color: red;
+    }
+
+    /* HOVER EFFECT 5: Shadow Glow */
+    nav.effect5 a:hover {
+      color: red;
+      text-shadow: 0 0 6px rgba(255, 0, 0, 0.5);
+    }
+
+    h2 {
+      text-align: center;
+      margin: 40px 0 20px;
+    }
+
+    @media (max-width: 600px) {
+      nav a {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Hover Effect 1: Underline Slide-In</h2>
+  <header>
+    <nav class="effect1">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Portfolio</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <h2>Hover Effect 2: Border Grow Center</h2>
+  <header>
+    <nav class="effect2">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Portfolio</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <h2>Hover Effect 3: Background Fill Slide</h2>
+  <header>
+    <nav class="effect3">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Portfolio</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <h2>Hover Effect 4: Letter Spacing Zoom</h2>
+  <header>
+    <nav class="effect4">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Portfolio</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <h2>Hover Effect 5: Soft Glow Shadow</h2>
+  <header>
+    <nav class="effect5">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Portfolio</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+</body>
+</html>

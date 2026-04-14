@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Footer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Main Footer Styles */
+        .footer {
+            width: 100%;
+            background-color: #333;
+            color: #fff;
+        }
+
+        .footer-main {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 40px 40px;
+            min-height: 350px;
+            background-color: #333;
+            background-image: url('./assets_task_01jt316e69eagsc545p54p132v_1746006195_img_0.webp');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .footer-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+
+        .footer-main::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background-image: url('/api/placeholder/1000/200'); 
+            background-size: contain;
+            background-repeat: repeat-x;
+            background-position: bottom center;
+            z-index: 2;
+            opacity: 0.7;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .footer h3 {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer a:hover {
+            color: #ff6b6b;
+        }
+
+        .footer-location, .footer-contact {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .location-title {
+            color: #ff6b6b;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .footer-contact a {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .contact-icon {
+            width: 16px;
+            height: 16px;
+            margin-right: 10px;
+            fill: #ff6b6b;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        .whatsapp { background-color: #25d366; }
+        .instagram { background-color: #e1306c; }
+        .youtube { background-color: #ff0000; }
+        .linkedin { background-color: #0077b5; }
+        .facebook { background-color: #1877f2; }
+
+        /* Bottom Footer */
+        .footer-bottom {
+            padding: 15px 40px;
+            background-color: #222;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            margin-right: 20px;
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: #ff6b6b;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            width: 100%;
+            padding-top: 10px;
+        }
+
+        /* Responsive styles */
+        @media screen and (max-width: 768px) {
+            .footer-column {
+                flex: 100%;
+                margin-bottom: 20px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-nav {
+                margin-bottom: 15px;
+                justify-content: center;
+            }
+
+            .footer-nav a {
+                margin: 0 10px 10px;
+            }
+
+            .footer-legal {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .footer-main {
+                padding: 20px;
+            }
+
+            .footer-bottom {
+                padding: 15px 20px;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Main Content Area</h1>
+        <p>Scroll down to see the footer</p>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-main">
+            <!-- Quick Links Column -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Life at Tamsa</a></li>
+                    <li><a href="#">Career at Tamsa</a></li>
+                    <li><a href="#">Our Portfolio</a></li>
+                </ul>
+            </div>
+
+            <!-- Services Column -->
+            <div class="footer-column">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="#">Event Management</a></li>
+                    <li><a href="#">Creative Services</a></li>
+                    <li><a href="#">In-House Production</a></li>
+                </ul>
+            </div>
+
+            <!-- Location Column -->
+            <div class="footer-column">
+                <h3>Our Location</h3>
+                <div class="footer-location">
+                    <p class="location-title">Hyderabad office:</p>
+                    <p>HITEX Exhibition Center Izzat Nagar Hyderabad</p>
+                    <p>1st First Floor, Trade Fair Office building</p>
+                    <p>500 084, Telangana India</p>
+                </div>
+            </div>
+
+            <!-- Contact Column -->
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <div class="footer-contact">
+                    <a href="mailto:info@tamsaims.com">
+                        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        info@tamsaims.com
+                    </a>
+                    <a href="mailto:marketing@tamsaims.com">
+                        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        marketing@tamsaims.com
+                    </a>
+                    <a href="tel:+919765127709">
+                        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                        </svg>
+                        +91 9765127709
+                    </a>
+                    <a href="tel:+919030632222">
+                        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                        </svg>
+                        +91 9030632222
+                    </a>
+
+                    <div class="social-icons">
+                        <a href="#" class="social-icon whatsapp">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                                <path d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.101-.473-.15-.673.15-.197.295-.771.964-.944 1.162-.175.195-.349.21-.646.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.523.146-.181.194-.301.297-.496.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.195 2.105 3.195 5.1 4.485.714.3 1.27.48 1.704.629.714.227 1.365.195 1.88.121.574-.091 1.767-.721 2.016-1.426.255-.705.255-1.29.18-1.425-.074-.135-.27-.21-.57-.345z"/>
+                                <path d="M20.52 3.449C12.831-3.184 1.87 1.693.242 8.188c-1.71 6.864 2.253 13.054 3.742 15.674l.15.19c.285.36.147.838-.236 1.106l-1.39.97c-.27.185-.386.526-.316.836.175.835.85 1.544 1.694 1.79.66.193 1.361.3 2.08.3 3.58 0 6.836-1.569 9.067-4.128 3.038-3.495 3.63-9.051 1.095-13.312-.38-.638-.107-1.419.356-1.908l.095-.1c.17-.175.394-.25.633-.213.072.013.146.027.22.046 2.857.797 4.512 2.721 4.972 5.782.353 2.368-.026 4.904-1.064 7.142-.08.174-.034.373.114.504.442.392.916.747 1.419 1.065.236.144.545.135.782-.028 1.265-.858 2.294-1.993 3.028-3.35.699-1.296 1.058-2.73 1.066-4.25.006-1.06-.175-2.15-.534-3.23-.945-2.857-2.802-5.282-5.308-6.947z" fill="none"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon instagram">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon youtube">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                                <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon linkedin">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                                <path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon facebook">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+            <div class="footer-nav">
+                <a href="#">About Us</a>
+                <a href="#">Services</a>
+                <a href="#">Gallery</a>
+                <a href="#">Contact</a>
+                <a href="#">Blogs</a>
+            </div>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+            <div class="footer-copyright">
+                &copy;Copyright 2025, Tamsa All Rights Reserved
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

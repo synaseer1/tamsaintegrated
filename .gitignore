@@ -1,0 +1,7 @@
+node_modules/
+tamsasite.tar.gz
+pdf_pages/
+generate_seo_report.py
+TAMSA_Integrated_SEO_Audit_Comparison_Report.pdf
+*.zip
+.claude/

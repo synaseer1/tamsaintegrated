@@ -1,0 +1,501 @@
+/* Mega Menu Container */ 
+.nav-item.has-dropdown .dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vw;
+  max-width: 1200px;
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 2vw, 2rem);
+  background-color: #ffffff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  border-top: 2px solid #f0f0f0;
+  border-radius: 8px;
+}
+
+.nav-item.has-dropdown.active .dropdown {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px) translateX(-50%); }
+  to { opacity: 1; transform: translateY(0) translateX(-50%); }
+}
+
+/* Dropdown Columns */
+.dropdown-item {
+  flex: 1 1 clamp(160px, 20%, 250px);
+  padding: 0 clamp(0.5rem, 1vw, 1rem);
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
+.dropdown-item span {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: clamp(0.5rem, 1vw, 0.8rem);
+  display: inline-block;
+  border-bottom: 2px solid #f6a00;
+  padding-bottom: 0.3rem;
+}
+
+/* Submenu Links - Regular Font, Black/Red/White Colors */
+.submenu a {
+  display: block;
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  font-weight: normal;
+  padding: clamp(0.2rem, 0.5vw, 0.3rem) 0;
+  color: #111827;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.submenu a:hover {
+  color: red;
+  padding-left: 5px;
+}
+
+/* Tablet Styles */
+@media (max-width: 992px) {
+  .nav-item.has-dropdown .dropdown {
+    width: 95vw;
+    padding: 2rem 1.5rem;
+  }
+  
+  .dropdown-item {
+    flex: 1 1 180px;
+  }
+}
+
+/* Mobile Dropdown - KEEPING ORIGINAL BEHAVIOR */
+@media (max-width: 768px) {
+  .nav-item .dropdown {
+    position: static;
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+    box-shadow: none;
+    border-top: none;
+    transform: none;
+  }
+
+  .nav-item.active .dropdown {
+    display: block;
+  }
+
+  .dropdown-item {
+    padding: 1rem 0.5rem;
+    border-top: 1px solid #eee;
+    margin-bottom: 0;
+  }
+
+  .dropdown-item span {
+    font-size: 1rem;
+    color: #333;
+    border: none;
+    padding-bottom: 0.2rem;
+  }
+
+  .submenu a {
+    font-size: 0.875rem;
+    padding-left: 1rem;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+
+
+
+
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* Leadership Section Styling */
+.leadership-section {
+    background-color: #000;
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .leadership-section h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 50px;
+  }
+  
+  .leadership-section h1 span {
+    color: #ff0000;
+    font-weight: 700;
+  }
+  
+  /* Stats Container Styling */
+  .stats-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 60px;
+    margin-bottom: 40px;
+  }
+  
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 180px;
+  }
+  
+  .stat-item i {
+    font-size: 60px; /* Increased icon size */
+    margin-bottom: 20px;
+    color: #ffffff;
+  }
+  
+  .stat-item .number {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ff0000;
+    margin-bottom: 10px;
+  }
+  
+  .stat-item .label {
+    font-size: 15px;
+    font-weight: 500;
+    color: #ffffff;
+  }
+  
+  /* Contact Button Styling */
+  .contact-btn {
+    background-color: #ffffff;
+    color: #000;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 16px 24px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .contact-btn i {
+    color: red;
+    font-size: 20px;
+  }
+  
+  .contact-btn:hover {
+    background-color: #f2f2f2;
+  }
+  
+  /* Responsive Adjustments */
+  @media (max-width: 768px) {
+    .stats-container {
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+  
+    .stat-item {
+      max-width: 100%;
+    }
+  
+    .leadership-section h1 {
+      font-size: 22px;
+    }
+  
+    .contact-btn {
+      flex-direction: column;
+      padding: 18px 16px;
+    }
+  }
+  
+
+
+  The attention to detail and seamless coordination from Tamsa made our event truly stand out. Our guests were genuinely impressed.
+
+
+  <div class="background-wrapper">
+    <div id="imageContainer">
+      <!-- Event Management -->
+      <img loading="lazy" src="/images/Conferences.jpg" class="image event">
+      <img loading="lazy" src="/images/Corporate Events.jpg" class="image event">
+
+      <!-- Creative Services -->
+      <img loading="lazy" src="/images/Kiosk for Promotions.jpg" class="image creative">
+      <img loading="lazy" src="/images/exhibitionandtradeshows.jpg" class="image creative">
+
+      <!-- In-House Production -->
+      <img loading="lazy" src="/images/blog2.jpg" class="image production">
+      <img loading="lazy" src="/images/blog1.jpg" class="image production">
+
+      <!-- Mixed -->
+      <img loading="lazy" src="/images/Fabrication and Production.jpg" class="image event">
+      <img loading="lazy" src="/images/product launches.jpg" class="image creative">
+      <img loading="lazy" src="/images/setanddecor.jpg" class="image production">
+    </div>
+  </div>
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Responsive Image Filter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+
+    .buttons {
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      background: #fff;
+    }
+
+    .buttons button {
+      padding: 10px 16px;
+      border: none;
+      cursor: pointer;
+      background-color: #007BFF;
+      color: white;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    .buttons button:hover {
+      background-color: #0056b3;
+    }
+
+    .buttons button.active {
+      background-color: #28a745;
+    }
+
+    .background-wrapper {
+      background-image: url('/images/minimal\ background.webp');
+      background-size: cover;
+      background-position: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    .background-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    #imageContainer {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .image-wrapper {
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      background: white;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .image-wrapper:hover {
+      transform: scale(1.03);
+    }
+
+    .image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Jigsaw effect animation */
+    .jigsaw-effect {
+      opacity: 0;
+      transform: scale(0.8) rotate(3deg) translateY(30px);
+      animation: jigsawIn 0.4s ease forwards;
+    }
+
+    @keyframes jigsawIn {
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0) translateY(0);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      #imageContainer {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      #imageContainer {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+  #imageContainer {
+    grid-template-columns: 1fr;
+    padding: 0 10px;
+  }
+
+  .image-wrapper {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .image {
+    border-radius: 6px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="buttons">
+    <button class="filter-btn active" onclick="filterImages('all', this)">All</button>
+    <button class="filter-btn" onclick="filterImages('event', this)">Event Management</button>
+    <button class="filter-btn" onclick="filterImages('creative', this)">Creative Services</button>
+    <button class="filter-btn" onclick="filterImages('production', this)">In-House Production</button>
+  </div>
+
+  <div class="background-wrapper">
+    <div id="imageContainer">
+      <!-- Event Management -->
+      <div class="image-wrapper event">
+        <img loading="lazy" src="/images/Conferences.jpg" class="image">
+      </div>
+      <div class="image-wrapper event">
+        <img loading="lazy" src="/images/Corporate Events.jpg" class="image">
+      </div>
+  
+      <!-- Creative Services -->
+      <div class="image-wrapper creative">
+        <img loading="lazy" src="/images/Kiosk for Promotions.jpg" class="image">
+      </div>
+      <div class="image-wrapper creative">
+        <img loading="lazy" src="/images/exhibitionandtradeshows.jpg" class="image">
+      </div>
+  
+      <!-- In-House Production -->
+      <div class="image-wrapper production">
+        <img loading="lazy" src="/images/blog2.jpg" class="image">
+      </div>
+      <div class="image-wrapper production">
+        <img loading="lazy" src="/images/blog1.jpg" class="image">
+      </div>
+  
+      <!-- Mixed -->
+      <div class="image-wrapper event">
+        <img loading="lazy" src="/images/Fabrication and Production.jpg" class="image">
+      </div>
+      <div class="image-wrapper creative">
+        <img loading="lazy" src="/images/product launches.jpg" class="image">
+      </div>
+      <div class="image-wrapper production">
+        <img loading="lazy" src="/images/setanddecor.jpg" class="image">
+      </div>
+    </div>
+  </div>
+  
+
+  <script>
+    function filterImages(category, btn) {
+      const items = document.querySelectorAll('.image-wrapper');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      // Remove existing active class
+      buttons.forEach(button => button.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Reset visibility
+      items.forEach((item, index) => {
+        const isMatch = category === 'all' || item.classList.contains(category);
+
+        // Always hide first
+        item.classList.add('hidden');
+        item.classList.remove('jigsaw-effect');
+
+        if (isMatch) {
+          // Small delay for jigsaw stagger
+          setTimeout(() => {
+            item.classList.remove('hidden');
+            item.classList.add('jigsaw-effect');
+          }, index * 80); // adjust delay between tiles
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+<div class="grid-container">
+      <div class="grid-item">
+        <img src="/images/Life At Tamsa/image.png" alt="Team member or achievement" />
+      </div>
+      <div class="grid-item">
+        <img src="/images/Life At Tamsa/image copy.png" alt="Team member or achievement" />
+      </div>
+      <div class="grid-item">
+        <img src="/images/Life At Tamsa/image copy 2.png" alt="Team member or achievement" />
+      </div>
+      <div class="grid-item">
+        <img src="/images/Life At Tamsa/image copy 3.png" alt="Team member or achievement" />
+      </div>
+      <div class="grid-item">
+        <img src="/images/Life At Tamsa/image copy 4.png" alt="Team member or achievement" />
+      </div>
+      <div class="grid-item">
+        <img src="/images/Life At Tamsa/image copy 5.png" alt="Team member or achievement" />
+      </div>
+    </div>

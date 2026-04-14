@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services Grid</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .service {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+    }
+
+    .service img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .service-content {
+      padding: 30px 20px;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .service-content h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .service-content p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .service-content button {
+      padding: 10px 20px;
+      font-size: 14px;
+      border: 1px solid #999;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .service-content button:hover {
+      background: #f2f2f2;
+    }
+
+    @media (min-width: 992px) {
+      .service {
+        flex-direction: row;
+        height: 500px;
+      }
+
+      .service:nth-child(even) {
+        flex-direction: row-reverse;
+      }
+
+      .service img {
+        width: 50%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .service-content {
+        width: 50%;
+        height: 100%;
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="service">
+    <img src="/images/blog1.jpg" alt="Exhibition">
+    <div class="service-content">
+      <h2>EXHIBITION</h2>
+      <p>Architecture is both the process and the product of planning, designing, and constructing buildings and other physical structures.</p>
+      <button>VIEW GALLERY</button>
+    </div>
+  </div>
+
+  <div class="service">
+    <img src="/images/blog1.jpg" alt="Event">
+    <div class="service-content">
+      <h2>EVENT</h2>
+      <p>We provide consultation and support for all types of events through Smart Trends, tailoring each project to client needs and deploying new ideas for maximum impact.</p>
+      <button>VIEW GALLERY</button>
+    </div>
+  </div>
+
+  <div class="service">
+    <img src="/images/blog1.jpg" alt="Environment">
+    <div class="service-content">
+      <h2>ENVIRONMENT</h2>
+      <p>Reinforce your brand with elegant corporate environments, lobbies, and expertly designed installations. Your environment is where image and decisions are shaped.</p>
+      <button>VIEW GALLERY</button>
+    </div>
+  </div>
+
+  <div class="service">
+    <img src="/images/blog1.jpg" alt="Technology">
+    <div class="service-content">
+      <h2>TECHNOLOGY</h2>
+      <p>We build affordable custom software for companies large and small, applying modern design with the latest in cloud, mobile, and desktop technologies.</p>
+      <button>VIEW GALLERY</button>
+    </div>
+  </div>
+
+</body>
+</html>
